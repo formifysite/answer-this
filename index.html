@@ -2,38 +2,106 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>友達を招待するだけでお互い30PAYが貰える！！アンケート調査</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>友達にシェアで最大500円分もらえる！意識調査キャンペーン</title>
   <style>
     body {
-      font-family: sans-serif;
+      font-family: "Google Sans", Roboto, Arial, sans-serif;
+      background-color: #f0ebf8;
+      margin: 0;
+      padding: 20px 10px;
       display: flex;
       justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #f4f4f4;
     }
 
-    .survey-card {
-      background: white;
-      padding: 30px;
+    .form-container {
+      width: 100%;
+      max-width: 640px;
+    }
+
+    .header-card {
+      background: #ffffff;
       border-radius: 8px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      width: 360px;
+      border-top: 10px solid #673ab7;
+      padding: 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
     }
 
-    .question {
-      margin-bottom: 20px;
+    .header-card h1 {
+      margin: 0 0 10px 0;
+      font-size: 28px;
+      font-weight: 400;
+      color: #202124;
     }
 
-    h2 {
-      font-size: 1.2rem;
-      color: #333;
-      border-bottom: 2px solid #007bff;
-      padding-bottom: 8px;
+    .campaign-badge {
+      background-color: #e8f0fe;
+      color: #1a73e8;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: bold;
+      display: inline-block;
+      margin-bottom: 12px;
     }
 
-    /* 全画面表示用のエリア（初期状態は非表示） */
+    .question-card {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+
+    .question-title {
+      font-size: 16px;
+      color: #202124;
+      margin-bottom: 16px;
+      font-weight: 500;
+    }
+
+    .option {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .option input {
+      margin-right: 12px;
+      width: 18px;
+      height: 18px;
+      accent-color: #673ab7;
+      cursor: pointer;
+    }
+
+    .btn-area {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+
+    .btn {
+      background-color: #673ab7;
+      color: white;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+
+    .btn:hover {
+      background-color: #5e35b1;
+    }
+
+    #step-2 {
+      display: none;
+    }
+
     #media-area {
       display: none;
       width: 100vw;
@@ -42,9 +110,9 @@
       position: fixed;
       top: 0;
       left: 0;
+      z-index: 9999;
     }
 
-    /* 画像を画面いっぱいに表示 */
     #media-area img {
       width: 100%;
       height: 100%;
@@ -54,58 +122,74 @@
 </head>
 <body>
 
-  <div id="survey-area" class="survey-card">
-    <h2>インターネット利用に関するアンケート</h2>
-    
-    <div class="question">
-      <p><strong>Q1. 主にどの端末（デバイス）でWebサイトを閲覧しますか？</strong></p>
-      <input type="radio" id="q1-1" name="q1" value="1" checked>
-      <label for="q1-1">スマートフォン</label><br>
-      <input type="radio" id="q1-2" name="q1" value="2">
-      <label for="q1-2">パソコン</label><br>
-      <input type="radio" id="q1-3" name="q1" value="3">
-      <label for="q1-3">タブレット</label>
+  <div class="form-container" id="survey-area">
+    <div class="header-card">
+      <div class="campaign-badge">🎁 期間限定キャンペーン</div>
+      <h1>Web利用に関する意識調査</h1>
+      <p style="color: #3c4043; font-size: 14px; margin: 8px 0 0 0; line-height: 1.5;">
+        簡単なアンケートに回答＋友達にシェアで<strong>最大500円分</strong>のギフト券が当たる！
+      </p>
     </div>
 
-    <div class="question">
-      <p><strong>Q2. 1日にどのくらいインターネットを利用しますか？</strong></p>
-      <input type="radio" id="q2-1" name="q2" value="1" checked>
-      <label for="q2-1">1時間未満</label><br>
-      <input type="radio" id="q2-2" name="q2" value="2">
-      <label for="q2-2">1時間〜3時間程度</label><br>
-      <input type="radio" id="q2-3" name="q2" value="3">
-      <label for="q2-3">3時間以上</label>
+    <div id="step-1">
+      <div class="question-card">
+        <div class="question-title">Q1. 主にどの端末（デバイス）でWebサイトを閲覧しますか？ <span style="color: #d93025;">*</span></div>
+        <label class="option"><input type="radio" name="q1" value="スマホ" checked> スマートフォン</label>
+        <label class="option"><input type="radio" name="q1" value="PC"> パソコン</label>
+        <label class="option"><input type="radio" name="q1" value="タブレット"> タブレット</label>
+      </div>
+
+      <div class="btn-area">
+        <button class="btn" id="next-btn">次へ</button>
+      </div>
     </div>
 
-    <br>
-    <button id="submit-btn" style="width: 100%; padding: 12px; background-color: #007bff; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer;">回答を決定する</button>
+    <div id="step-2">
+      <div class="question-card">
+        <div class="question-title">Q2. 1日にどのくらいインターネットを利用しますか？ <span style="color: #d93025;">*</span></div>
+        <label class="option"><input type="radio" name="q2" value="1h未満" checked> 1時間未満</label>
+        <label class="option"><input type="radio" name="q2" value="1-3h"> 1時間〜3時間程度</label>
+        <label class="option"><input type="radio" name="q2" value="3h以上"> 3時間以上</label>
+      </div>
+
+      <div class="btn-area">
+        <button class="btn" id="submit-btn">送信</button>
+      </div>
+    </div>
   </div>
 
   <div id="media-area">
-    <img id="my-img" src="lol/img.jpg" alt="result">
+    <img id="my-img" src="lol/img.jpeg" alt="result">
   </div>
 
-  <audio id="my-audio" src="lol/music"></audio>
+  <audio id="my-audio" src="lol/music.mp3"></audio>
 
   <script>
+    const step1 = document.getElementById('step-1');
+    const step2 = document.getElementById('step-2');
+    const nextBtn = document.getElementById('next-btn');
     const submitBtn = document.getElementById('submit-btn');
+
     const surveyArea = document.getElementById('survey-area');
     const mediaArea = document.getElementById('media-area');
     const myAudio = document.getElementById('my-audio');
 
+    nextBtn.addEventListener('click', () => {
+      step1.style.display = 'none';
+      step2.style.display = 'block';
+      window.scrollTo(0, 0);
+    });
+
     submitBtn.addEventListener('click', () => {
-      // 1. 全画面化処理
       if (document.documentElement.requestFullscreen) {
         document.documentElement.requestFullscreen();
       } else if (document.documentElement.webkitRequestFullscreen) {
         document.documentElement.webkitRequestFullscreen();
       }
 
-      // 2. アンケート画面を隠して画像エリアを表示
       surveyArea.style.display = 'none';
       mediaArea.style.display = 'block';
 
-      // 3. 音量を最大（1.0）に指定して再生
       myAudio.volume = 1.0;
       myAudio.play();
     });
