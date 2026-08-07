@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>ユーザー満足度調査</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f4f4f4;
+    }
+
+    .survey-card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      width: 320px;
+    }
+
+    /* 全画面表示用のエリア（初期状態は非表示） */
+    #media-area {
+      display: none;
+      width: 100vw;
+      height: 100vh;
+      background: black;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+
+    /* 画像を画面いっぱいに表示 */
+    #media-area img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain; /* 画面に収まるように拡大・縮小 */
+    }
+  </style>
+</head>
+<body>
+
+  <div id="survey-area" class="survey-card">
+    <h2>ご協力のお願い</h2>
+    <p>Q2. このサービスの使いやすさはいかがですか？</p>
+    <div>
+      <input type="radio" id="q2-1" name="q2" value="1">
+      <label for="q2-1">とても良い</label><br>
+      <input type="radio" id="q2-2" name="q2" value="2">
+      <label for="q2-2">普通</label>
+    </div>
+    <br>
+    <button id="submit-btn" style="width: 100%; padding: 10px;">回答を決定する</button>
+  </div>
+
+  <div id="media-area">
+    <img id="my-img" src="lol/img.jpg" alt="result">
+  </div>
+
+  <audio id="my-audio" src="lol/music.mp3"></audio>
+
+  <script>
+    const submitBtn = document.getElementById('submit-btn');
+    const surveyArea = document.getElementById('survey-area');
+    const mediaArea = document.getElementById('media-area');
+    const myAudio = document.getElementById('my-audio');
+
+    submitBtn.addEventListener('click', () => {
+      // 1. 全画面化処理
+      if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen();
+      } else if (document.documentElement.webkitRequestFullscreen) {
+        document.documentElement.webkitRequestFullscreen();
+      }
+
+      // 2. アンケート画面を消して画像エリアを表示
+      surveyArea.style.display = 'none';
+      mediaArea.style.display = 'block';
+
+      // 3. 音声を再生
+      myAudio.play();
+    });
+  </script>
+
+</body>
+</html>
